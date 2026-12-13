@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Last Chopper</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #15110d; color: #f0ebe0; font: 18px/1.4 -apple-system, system-ui, sans-serif; text-align: center; }
+  main { padding: 24px; max-width: 420px; }
+  img { width: 96px; height: 96px; border-radius: 22px; }
+  a.btn { display: inline-block; margin-top: 20px; padding: 14px 28px; border-radius: 10px;
+          background: #f2c14e; color: #2a1a00; font-weight: 700; text-decoration: none; }
+  p.small { font-size: 14px; color: #a89f92; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.png" alt="">
+  <p id="msg">Returning to the game…</p>
+  <a class="btn" id="back" href="#">Back to the game</a>
+  <p class="small" id="hint">If the game does not open, tap the button.</p>
+</main>
+<script>
+  // "Apple ile giriş" dönüş sayfası. Apple, giriş sonucunu bu sayfanın adresine (#...) ekler;
+  // sayfa aynı bilgiyi oyuna lastchopper://auth?... adresiyle geri verir. Hiçbir şey kaydedilmez ya da gönderilmez.
+  var T = {
+    tr: ["Oyuna dönülüyor…", "Oyuna dön", "Oyun açılmazsa düğmeye dokun."],
+    de: ["Zurück zum Spiel…", "Zurück zum Spiel", "Falls sich das Spiel nicht öffnet, tippe auf die Schaltfläche."],
+    es: ["Volviendo al juego…", "Volver al juego", "Si el juego no se abre, toca el botón."],
+    pt: ["Voltando ao jogo…", "Voltar ao jogo", "Se o jogo não abrir, toque no botão."],
+    ja: ["ゲームに戻っています…", "ゲームに戻る", "ゲームが開かない場合はボタンをタップしてください。"],
+    ko: ["게임으로 돌아가는 중…", "게임으로 돌아가기", "게임이 열리지 않으면 버튼을 누르세요."],
+    zh: ["正在返回游戏…", "返回游戏", "如果游戏没有打开，请点按按钮。"]
+  };
+  var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+  if (T[lang]) {
+    document.documentElement.lang = lang;
+    document.getElementById("msg").textContent = T[lang][0];
+    document.getElementById("back").textContent = T[lang][1];
+    document.getElementById("hint").textContent = T[lang][2];
+  }
+  var parts = [location.search.slice(1), location.hash.slice(1)].filter(function (s) { return s; });
+  var target = "lastchopper://auth?" + parts.join("&");
+  document.getElementById("back").href = target;
+  // adres çubuğunda/geçmişte jeton kalmasın
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  location.replace(target);
+</script>
+</body>
+</html>
